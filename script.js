@@ -1,55 +1,19 @@
-const menuButton = document.querySelector(".menu-button");
-const mainNav = document.querySelector("#main-nav");
+document.addEventListener("DOMContentLoaded", () => {
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#main-nav");
+  if (!toggle || !nav) return;
 
-function renderIcons() {
-  if (window.lucide) {
-    window.lucide.createIcons({ attrs: { "stroke-width": 1.8 } });
-  }
-}
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "关闭导航" : "打开导航");
+  });
 
-function closeMenu() {
-  if (!menuButton || !mainNav) return;
-  mainNav.classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
-  menuButton.setAttribute("aria-label", document.documentElement.lang === "en" ? "Open navigation" : "打开导航");
-}
-
-menuButton?.addEventListener("click", () => {
-  const isOpen = mainNav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  const labels = document.documentElement.lang === "en"
-    ? ["Open navigation", "Close navigation"]
-    : ["打开导航", "关闭导航"];
-  menuButton.setAttribute("aria-label", isOpen ? labels[1] : labels[0]);
-});
-
-mainNav?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", closeMenu);
-});
-
-const navLinks = [...document.querySelectorAll(".main-nav a")];
-const observedSections = navLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
-
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    const current = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!current) return;
-    navLinks.forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("href") === `#${current.target.id}`);
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "打开导航");
     });
-  },
-  { rootMargin: "-25% 0px -65% 0px", threshold: [0, 0.2, 0.6] }
-);
-
-observedSections.forEach((section) => sectionObserver.observe(section));
-
-document.querySelector("#current-year").textContent = String(new Date().getFullYear());
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 1100) closeMenu();
+  });
 });
-window.addEventListener("load", renderIcons);
-renderIcons();
