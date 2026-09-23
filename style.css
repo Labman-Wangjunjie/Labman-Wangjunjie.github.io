@@ -54,8 +54,17 @@ p { margin: 0 0 15px; }
 .authors { margin-top: 5px; margin-bottom: 0; }
 .venue { margin-bottom: 9px; }
 .pub-body > p:not(.authors):not(.venue) { max-width: 860px; }
+.pub-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
 .pub-link { display: inline-block; margin-top: 0; font-size: 14px; }
 .pub-link i { margin-right: 4px; }
+.pub-ranks { display: flex; justify-content: flex-end; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.rank-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border: 1px solid transparent; border-radius: 999px; font-size: 12px; line-height: 1.6; font-weight: 700; white-space: nowrap; }
+.rank-badge i { font-size: 11px; }
+.rank-ccf-a { color: #9b4b45; background: #f7e9e7; border-color: #e7c5c1; }
+.rank-ccf-t2 { color: #39717d; background: #e7f1f2; border-color: #c7dfe1; }
+.rank-q1 { color: #946c1f; background: #f5edda; border-color: #e5d4a9; }
+.rank-sci-q1 { color: #73518a; background: #f0e8f4; border-color: #d8c6e2; }
+.rank-ei { color: #4d6f9c; background: #e8eef7; border-color: #cad8ea; }
 .patent-list article { padding: 18px 0; border-bottom: 1px solid #f0f0f0; }
 .patent-list article:last-child { border-bottom: 0; }
 .patent-list p { margin-top: 4px; }
@@ -82,6 +91,8 @@ p { margin: 0 0 15px; }
   .time { font-size: 13px; }
   .publication { grid-template-columns: 34px minmax(0,1fr); gap: 7px; padding: 19px 0 22px; }
   .publication p { text-align: left; }
+  .pub-footer { align-items: flex-start; }
+  .pub-ranks { width: 100%; justify-content: flex-end; }
   .status { display: block; margin: 5px 0 0; }
   .contact-links { display: grid; gap: 8px; }
 }
